@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/entities/product.dart';
 import '../bloc/favorites_cubit.dart';
-import '../theme.dart';
 
 class FavoriteButton extends StatelessWidget {
   const FavoriteButton(this.product, {super.key});
@@ -18,7 +17,7 @@ class FavoriteButton extends StatelessWidget {
     return IconButton(
       tooltip: isFavorite ? 'Убрать из избранного' : 'Добавить в избранное',
       icon: Icon(isFavorite ? Icons.favorite : Icons.favorite_border),
-      color: isFavorite ? AppColors.red : AppColors.muted,
+      color: isFavorite ? Colors.red : null,
       onPressed: () => context.read<FavoritesCubit>().toggle(product),
     );
   }
